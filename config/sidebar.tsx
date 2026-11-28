@@ -167,6 +167,10 @@ export const sidebarNav = [
           },
         ],
       },
+      {
+        title: 'Plugins (Coming soon)',
+        href: '/mobile-apps/customer-app/plugins',
+      },
       // {
       //   title: 'Custom Changes',
       //   href: '/mobile-apps/customer-app/custom-changes',

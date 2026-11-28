@@ -396,4 +396,18 @@ export const TocData: TocData = {
       href: '/customer-web/theme#review-and-publish',
     },
   ],
+  'mobile-apps/customer-app/plugins': [
+    {
+      title: 'Flash Sale',
+      href: '/mobile-apps/customer-app/plugins#flash-sale',
+    },
+    {
+      title: 'Install or update',
+      href: '/mobile-apps/customer-app/plugins#install-or-update',
+    },
+    {
+      title: 'Remove a plugin',
+      href: '/mobile-apps/customer-app/plugins#remove-a-plugin',
+    },
+  ],
 };

@@ -1,0 +1,36 @@
+---
+title: Customer App Plugins (Coming Soon)
+description: Add optional plugins to the Flutter Customer App and remove them safely.
+date: 2026-11-28
+---
+
+# Customer App Plugins
+
+> **Coming soon:** Customer App plugins are not available yet. The instructions below preview how plugin management will work.
+
+Plugins add optional features directly to your Flutter Customer App. Run the command below from the Customer App root folder, where `pubspec.yaml` is.
+
+## Flash Sale
+
+The `flashsale_plugin` plugin adds flash sale banners, countdowns, and deal screens inside your Customer App.
+
+> **Paid add-on plugin:** `flashsale_plugin` is a paid add-on plugin and requires a valid plugin purchase code to install.
+
+## Install or update
+
+1. Finish Customer App setup and run `flutter pub get` once so Dart package dependencies are ready. Back up any custom changes inside `lib/plugins/`.
+2. Run the automated installer and enter your plugin purchase code when prompted:
+
+```bash
+dart run tool/plugin_manager.dart install flashsale_plugin
+```
+
+This single command verifies your purchase code and app version (`lib/config/constant.dart`), downloads and verifies the plugin into `lib/plugins/flashsale_plugin`, and automatically registers it in `lib/plugin_services/active_plugins.dart`. Run the same command again to replace or update an existing installation (it prompts before overwriting `lib/plugins/flashsale_plugin`), then rebuild or restart the Flutter app.
+
+## Remove a plugin
+
+```bash
+dart run tool/plugin_manager.dart remove flashsale_plugin
+```
+
+This unregisters the plugin from `lib/plugin_services/active_plugins.dart` and removes `lib/plugins/flashsale_plugin`. Rebuild or restart the Flutter app after removing a plugin.
