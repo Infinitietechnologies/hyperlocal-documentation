@@ -1,0 +1,18 @@
+---
+title: Sale Event Troubleshooting
+description: Resolve package, purchase activation, panel access, and scheduled task issues.
+---
+
+# Sale Event Troubleshooting
+
+| Symptom                                            | What to check                                                                                                                                                                                                                             |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Incompatible host                                  | Check the applied Hyperlocal Core version, Laravel version, PHP version, and database against the [installation requirements](/plugins/sale-event/backend-installation#requirements). Apply the required core update before trying again. |
+| ZIP rejected                                       | Upload the original signed backend ZIP from the Sale Event download. If verification reports an untrusted publisher, check that the supported core release and its publisher configuration are in use.                                    |
+| Purchase code rejected                             | Use the purchase code for the Sale Event item. Open the Admin Panel on the domain configured as `APP_URL`. For an activation limit or domain transfer, contact support with the error message.                                            |
+| Operation stays queued                             | Check that the Laravel queue worker is running on the configured default connection and queue. Inspect the Plugin Manager's operation log and the server's worker logs.                                                                   |
+| Installation incomplete or recovery required       | Review the operation log. Resolve the reported issue before using **Finish installation** if it is available. If the page reports **Recovery required**, share the operation log and error reference with support.                        |
+| Sale Event menu is missing                         | In **Plugins**, confirm that Sale Event is **Installed**. Check the affected account's Sale Event permissions for its panel.                                                                                                              |
+| Enrollment alerts or cutoff processing are delayed | Check the recurring scheduler and the normal queue worker. Review Laravel logs and failed queue jobs. For alerts, confirm that the event is published and enrollment is still open.                                                       |
+
+When contacting support, include the installed core and plugin versions, the error message, and the operation reference if available.

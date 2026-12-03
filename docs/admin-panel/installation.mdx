@@ -8,6 +8,8 @@ date: 2025-11-04
 
 This guide walks you through the process of setting up the Laravel Admin Panel on your local machine. Follow these steps carefully to ensure a proper installation.
 
+If your Hyperlocal backend is already installed and you want to add the Sale Event plugin, follow [Sale Event Backend Installation](/plugins/sale-event/backend-installation).
+
 ## 1) What you'll need
 
 - A computer with internet access
@@ -24,7 +26,7 @@ Steps (Windows):
 1. **Install PHP:**
 
    - Download PHP for Windows from https://windows.php.net/download
-   - Choose the latest PHP 8.1.x Thread Safe version
+   - For Hyperlocal Core 3.5.0, choose PHP 8.3 or later within PHP 8.x
    - Extract the ZIP to `C:\php`
    - Add PHP to your system's PATH:
      - Open System Properties → Advanced → Environment Variables
@@ -228,7 +230,7 @@ These credentials will be used to access the admin panel.
 
 The installer automatically verifies required server configurations, including:
 
-- PHP version (>= 8.2)
+- PHP 8.3 or later within PHP 8.x for Hyperlocal Core 3.5.0
 - OpenSSL
 - PDO
 - Mbstring

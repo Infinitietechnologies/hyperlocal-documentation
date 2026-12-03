@@ -59,6 +59,7 @@ import {
   Bell,
   BookOpen,
   Component,
+  Maximize2,
 } from 'lucide-react';
 import {
   Select,
@@ -84,6 +85,69 @@ import { Label } from '@/components/label';
 import { Input } from '@/components/input';
 
 const components = {
+  Screenshot: ({
+    src,
+    alt,
+    caption,
+  }: {
+    src: string;
+    alt: string;
+    caption: string;
+  }) => {
+    const dialogRef = React.useRef<HTMLDialogElement>(null);
+
+    return (
+      <div className="my-4 min-w-0 self-start">
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => dialogRef.current?.showModal()}
+          className="block w-full cursor-zoom-in overflow-hidden rounded-xl border border-border bg-card text-left shadow-sm transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-ring"
+        >
+          <img
+            src={src}
+            alt={alt}
+            loading="lazy"
+            decoding="async"
+            className="block h-auto w-full"
+          />
+          <span className="flex flex-wrap justify-between gap-x-3 gap-y-1 border-t border-border px-3 py-2 text-sm">
+            <span className="font-medium text-foreground">{caption}</span>
+            <span className="inline-flex items-center gap-1 text-muted-foreground">
+              Full size <Maximize2 size={14} aria-hidden="true" />
+            </span>
+          </span>
+        </button>
+
+        <dialog
+          ref={dialogRef}
+          aria-label={caption}
+          className="m-auto max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xl backdrop:bg-black/75"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) event.currentTarget.close();
+          }}
+        >
+          <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-2">
+            <p className="text-sm font-medium">{caption}</p>
+            <form method="dialog">
+              <button
+                type="submit"
+                className="cursor-pointer rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                Close
+              </button>
+            </form>
+          </div>
+          <img
+            src={src}
+            alt={alt}
+            loading="lazy"
+            className="block max-h-[calc(100dvh-7rem)] max-w-full object-contain"
+          />
+        </dialog>
+      </div>
+    );
+  },
   h1: ({ className, ...children }: React.HTMLAttributes<HTMLElement>) => (
     <h1
       className={`text-3xl font-semibold mt-3 mb-3 ${className}`}

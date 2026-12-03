@@ -2,6 +2,7 @@ import {
   Bike,
   BookOpen,
   ChevronsLeftRightEllipsis,
+  Plug,
   Search,
   ShieldUser,
   Smartphone,
@@ -13,7 +14,6 @@ export const sidebarNav = [
   {
     title: 'Introduction',
     icon: <BookOpen className="h-5 w-5" />,
-    defaultOpen: true,
     href: '/introduction',
     pages: [],
   },
@@ -35,7 +35,6 @@ export const sidebarNav = [
   {
     title: 'Admin Panel',
     icon: <ShieldUser className="h-5 w-5" />,
-    defaultOpen: true,
     pages: [
       {
         title: 'Introduction',
@@ -62,7 +61,6 @@ export const sidebarNav = [
   {
     title:'Seller Panel',
     icon: <ShieldUser className="h-5 w-5" />,
-    defaultOpen: true,
     pages:[
       {
         title:'Overview',
@@ -73,7 +71,6 @@ export const sidebarNav = [
   {
     title: 'Customer Web',
     icon: <ChevronsLeftRightEllipsis className="h-5 w-5" />,
-    defaultOpen: true,
     pages: [
       {
         title: 'Introduction',
@@ -92,10 +89,6 @@ export const sidebarNav = [
         href: '/customer-web/installation',
       },
       {
-        title: 'Plugins (Coming soon)',
-        href: '/customer-web/plugins',
-      },
-      {
         title: 'Deployment',
         href: '/customer-web/deployment',
       },
@@ -104,7 +97,6 @@ export const sidebarNav = [
   {
     title: 'Mobile Apps',
     icon: <Smartphone className="h-5 w-5" />,
-    defaultOpen: true,
     pages: [
       {
         title: 'Overview',
@@ -119,7 +111,6 @@ export const sidebarNav = [
   {
     title: 'Customer App',
     icon: <Users className="h-5 w-5" />,
-    defaultOpen: true,
     pages: [
       {
         title: 'Introduction',
@@ -167,10 +158,6 @@ export const sidebarNav = [
           },
         ],
       },
-      {
-        title: 'Plugins (Coming soon)',
-        href: '/mobile-apps/customer-app/plugins',
-      },
       // {
       //   title: 'Custom Changes',
       //   href: '/mobile-apps/customer-app/custom-changes',
@@ -206,7 +193,6 @@ export const sidebarNav = [
   {
     title: 'Seller App',
     icon: <Store className="h-5 w-5" />,
-    defaultOpen: true,
     pages: [
       {
         title: 'Introduction',
@@ -225,7 +211,6 @@ export const sidebarNav = [
   {
     title: 'Delivery App',
     icon: <Bike className="h-5 w-5" />,
-    defaultOpen: true,
     pages: [
       {
         title: 'Introduction',
@@ -238,6 +223,58 @@ export const sidebarNav = [
       {
         title: 'Configuration',
         href: '/mobile-apps/delivery-app/configuration',
+      },
+    ],
+  },
+  {
+    title: 'Sale Event(Plugin)',
+    icon: <Plug className="h-5 w-5" />,
+    pages: [
+      {
+        title: 'Sale Event Backend Installation',
+        href: '/plugins/sale-event/backend-installation',
+      },
+      {
+        title: 'Scheduled Tasks',
+        href: '/plugins/sale-event/scheduled-tasks',
+      },
+      {
+        title: 'Admin & Seller Panels',
+        href: '/plugins/sale-event/admin-and-seller-panels',
+      },
+      {
+        title: 'Web Installation',
+        pages: [
+          {
+            title: 'CLI Installation',
+            href: '/plugins/web-installation/cli-installation',
+          },
+          {
+            title: 'Manual Installation',
+            href: '/plugins/web-installation/manual-installation',
+          },
+        ],
+      },
+      {
+        title: 'App Installation',
+        pages: [
+          {
+            title: 'CLI Installation',
+            href: '/plugins/app-installation/cli-installation',
+          },
+          {
+            title: 'Manual Installation',
+            href: '/plugins/app-installation/manual-installation',
+          },
+        ],
+      },
+      {
+        title: 'Troubleshooting',
+        href: '/plugins/sale-event/troubleshooting',
+      },
+      {
+        title: 'Changelog',
+        href: '/plugins/sale-event/changelog',
       },
     ],
   },
@@ -340,37 +377,28 @@ export const sidebarNav = [
   // },
 ];
 
+type SidebarPage = {
+  title: string;
+  href?: string;
+  pages?: SidebarPage[];
+};
+
 export const getSidebarNavForPath = (currentPath: string) => {
-  const normalize = (path: string | undefined) => {
-    if (!path) return '';
-    return path.endsWith('/') && path !== '/' ? path.slice(0, -1) : path;
-  };
+  const normalizedCurrent = currentPath.replace(/\/$/, '');
+  const matchesPath = (href?: string) =>
+    Boolean(
+      href &&
+        (normalizedCurrent === href || normalizedCurrent.startsWith(href + '/'))
+    );
+  const matchesPage = (page: SidebarPage): boolean =>
+    matchesPath(page.href) || (page.pages?.some(matchesPage) ?? false);
 
-  const normalizedCurrent = normalize(currentPath);
-
-  return sidebarNav.map((section) => {
-    const sectionHref = normalize((section as any).href);
-    const pages = (section as any).pages || [];
-
-    const matchesSection =
-      !!sectionHref &&
-      (normalizedCurrent === sectionHref ||
-        normalizedCurrent.startsWith(sectionHref + '/'));
-
-    const matchesChild = pages.some((p: { href?: string }) => {
-      const pageHref = normalize(p?.href);
-      return (
-        !!pageHref &&
-        (normalizedCurrent === pageHref ||
-          normalizedCurrent.startsWith(pageHref + '/'))
-      );
-    });
-
-    const shouldOpen = matchesSection || matchesChild;
-
-    return {
-      ...section,
-      defaultOpen: shouldOpen || section.defaultOpen,
-    } as typeof section;
-  });
+  return sidebarNav.map((section) => ({
+    ...section,
+    defaultOpen: matchesPath(section.href) || section.pages.some(matchesPage),
+    pages: section.pages.map((page: SidebarPage) => ({
+      ...page,
+      defaultOpen: matchesPage(page),
+    })),
+  }));
 };
