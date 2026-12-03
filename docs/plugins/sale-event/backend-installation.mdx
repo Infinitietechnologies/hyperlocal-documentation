@@ -1,0 +1,57 @@
+---
+title: Sale Event Backend Installation
+description: Install and activate the paid Sale Event plugin on the Hyperlocal backend.
+---
+
+# Sale Event Backend Installation
+
+## Requirements
+
+| Requirement | Supported version |
+| --- | --- |
+| Host product | Hyperlocal Core 3.5.0 or later |
+| Framework | Laravel 13 |
+| PHP | 8.3 or later within PHP 8.x, with the ZIP extension enabled |
+| Database | MySQL |
+
+Complete the [Admin Panel installation](/admin-panel/installation) first. On an upgraded site, check the latest applied version in **System Updates**. On a fresh installation with no applied updates, Hyperlocal uses the configured `APP_VERSION`.
+
+Have the original signed Sale Event ZIP and the CodeCanyon purchase code for **Sale Event** ready. Make sure the backend's regular queue worker is running before uploading.
+
+## Install and activate
+
+1. Sign in to the Admin Panel as a Super Admin and open **Plugins**.
+2. Under **Add a plugin**, select the original signed Sale Event ZIP in **Plugin ZIP file**. If your CodeCanyon download contains several files, upload the signed backend ZIP, `sale-event-1.0.0.zip`.
+3. Enter your Sale Event purchase code in **Purchase code**.
+4. Click **Verify and install** and follow the progress on the Plugins page. Hyperlocal verifies the ZIP and purchase, installs the plugin, and activates it in the same operation.
+
+   ![Admin Plugins screen with the Sale Event ZIP selected, purchase-code field, and live installation progress](/images/plugins/sale-event/Admin%20Panel/Step%20-%201.png)
+
+5. Confirm that **Sale Event** shows **Installed** in the Plugins list. If it shows **Installation incomplete**, open the plugin and review the error before choosing **Finish installation** when available.
+
+## View plugin details
+
+In **Plugins → Your plugins**, click **Sale Event** or select **Manage plugin** in its row. In the read-only demo preview, the row action is called **View plugin**.
+
+- Under **Installed version**, confirm that the version is **1.0.0**, the status is **Installed**, and **Package info** shows **Verified signed package**.
+- Check **License status** to confirm the purchase is **Verified**.
+- **Plugin configuration** shows **No configuration required** for Sale Event.
+
+<Screenshot src="/images/plugins/sale-event/Admin%20Panel/Plugin%20view.png" alt="Sale Event details showing version 1.0.0, Installed status, a verified signed package, a verified license, and no configuration required" caption="Admin Panel · Sale Event plugin details" />
+
+## Assign role access
+
+1. On the Sale Event details page, select **Manage role access**. You can also select **Role access** in the plugin's row under **Your plugins**.
+2. In **Choose role**, select the admin or seller role you want to update, then click **Load access**.
+3. Select the permissions the role needs. For an admin who creates or edits events, select **View flash sales** and **Manage flash sales**. For a seller role that needs to submit or edit offers, select **View eligible flash sales** and **Manage own flash sale catalogues**.
+4. Click **Save role access**. Sign in as a user with that role and confirm that **Sale Event** appears in the appropriate panel.
+
+<Screenshot src="/images/plugins/sale-event/Admin%20Panel/Roles%20and%20permissions.png" alt="Plugin role access screen with the admin role selected, View flash sales and Manage flash sales checkboxes, and the Save role access button" caption="Admin Panel · Sale Event role permissions" />
+
+Sale Event grants both seller permissions to the built-in **Seller** role by default. Changes to that global role apply to every member of the role.
+
+## Verify the installation
+
+Open **Sale Event** from the Admin Panel sidebar. Sellers access Sale Event from the existing Seller Panel after activation. Sign in with a seller account that has Sale Event access and check for **Sale Event** in its sidebar.
+
+Confirm the scheduler and queue worker are processing [Scheduled Tasks](/plugins/sale-event/scheduled-tasks). Use [Admin & Seller Panels](/plugins/sale-event/admin-and-seller-panels) to check the enrollment workflow or [Troubleshooting](/plugins/sale-event/troubleshooting) to resolve setup issues.

@@ -434,6 +434,8 @@ export function SidebarMenuItem({
         </Link>
       ) : (
         <button
+          type="button"
+          aria-expanded={isCollapsable ? isExpanded || alwaysOpen : undefined}
           className={
             `flex items-center justify-between w-full p-2 rounded-md transition-colors duration-200 ` +
             (isActive

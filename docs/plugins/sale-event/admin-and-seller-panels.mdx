@@ -1,0 +1,141 @@
+---
+title: Sale Event Admin and Seller Panels
+description: Publish a sale event, submit a seller catalogue, and review the results in Hyperlocal.
+---
+
+# Sale Event Admin and Seller Panels
+
+Choose the panel you’re working in.
+
+<nav aria-label="Choose a panel" className="mb-10 grid gap-3 sm:grid-cols-2">
+  <a href="#admin-panel" className="block rounded-xl border border-blue-200 bg-blue-50 p-4 text-blue-950 transition-colors hover:bg-blue-100 focus-visible:ring-2 focus-visible:ring-ring dark:border-blue-800 dark:bg-blue-950/35 dark:text-blue-100 dark:hover:bg-blue-950/65">
+    <span className="block font-semibold">Admin Panel <span aria-hidden="true">↓</span></span>
+    <span className="mt-1 block text-sm">Create, publish, and monitor a sale event.</span>
+  </a>
+  <a href="#seller-panel" className="block rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-950 transition-colors hover:bg-emerald-100 focus-visible:ring-2 focus-visible:ring-ring dark:border-emerald-800 dark:bg-emerald-950/35 dark:text-emerald-100 dark:hover:bg-emerald-950/65">
+    <span className="block font-semibold">Seller Panel <span aria-hidden="true">↓</span></span>
+    <span className="mt-1 block text-sm">Join an event and submit your product offers.</span>
+  </a>
+</nav>
+
+<section aria-labelledby="admin-panel">
+  <header className="mb-7 rounded-xl border border-blue-200 border-l-4 border-l-blue-600 bg-blue-50 px-5 py-4 dark:border-blue-800 dark:border-l-blue-400 dark:bg-blue-950/35">
+    <h2 id="admin-panel" className="text-2xl font-semibold">Admin Panel</h2>
+    <p className="mt-1 text-sm text-muted-foreground">Sign in as an admin with permission to manage Sale Event.</p>
+  </header>
+
+  <Steps>
+    <Step className="pb-6">
+      <StepTitle><h3 id="create-an-event" className="pt-1 text-lg font-semibold">Create an event</h3></StepTitle>
+      <StepContent>
+
+Open **Sale Event** and select **Create sale event**. In **Event details**, set the event name, scope, and start and end times. Set the seller enrollment cutoff to control when sellers stop editing their catalogues.
+
+<Screenshot src="/images/plugins/sale-event/Admin%20Panel/sale%20index.png" alt="Sale Events list with the Create sale event button at the top right" caption="Admin Panel · Sale Events list" />
+
+<Screenshot src="/images/plugins/sale-event/Admin%20Panel/01-event-details.png" alt="New event form showing scope, start and end times, and seller cutoff settings" caption="Admin Panel · Event details" />
+
+      </StepContent>
+    </Step>
+    <Step className="pb-6">
+      <StepTitle><h3 id="design-the-homepage-banner" className="pt-1 text-lg font-semibold">Design the homepage banner</h3></StepTitle>
+      <StepContent>
+
+In **Homepage design**, upload separate website and app banners. Use the **Web** and **App** previews to check the banner and countdown.
+
+<div className="grid gap-x-4 sm:grid-cols-2">
+  <Screenshot src="/images/plugins/sale-event/Admin%20Panel/preview-web-1.png" alt="Homepage design with the website preview selected" caption="Homepage · Web preview" />
+  <Screenshot src="/images/plugins/sale-event/Admin%20Panel/01-homepage-preview.png" alt="Homepage design with the app preview selected" caption="Homepage · App preview" />
+</div>
+
+      </StepContent>
+    </Step>
+    <Step className="pb-6">
+      <StepTitle><h3 id="design-the-sale-page-banner" className="pt-1 text-lg font-semibold">Design the sale page banner</h3></StepTitle>
+      <StepContent>
+
+In **Sale page banner**, upload and preview the website and app images for the sale page.
+
+<div className="grid gap-x-4 sm:grid-cols-2">
+  <Screenshot src="/images/plugins/sale-event/Admin%20Panel/preview-web-2.png" alt="Sale page design with the website banner and product preview" caption="Sale page · Web preview" />
+  <Screenshot src="/images/plugins/sale-event/Admin%20Panel/02-sale-page-preview.png" alt="Sale page design with the app banner and product preview" caption="Sale page · App preview" />
+</div>
+
+      </StepContent>
+    </Step>
+    <Step className="pb-6">
+      <StepTitle><h3 id="publish-the-event" className="pt-1 text-lg font-semibold">Publish the event</h3></StepTitle>
+      <StepContent>
+
+Check that all four banner images are uploaded, confirm the seller cutoff, and publish. Eligible sellers can now find the event in their panel while enrollment is open.
+
+      </StepContent>
+    </Step>
+    <Step>
+      <StepTitle><h3 id="review-the-event" className="pt-1 text-lg font-semibold">Review the event</h3></StepTitle>
+      <StepContent>
+
+Open the event overview to see participating sellers and their submitted catalogues. After the cutoff, review the offer outcomes once [scheduled processing](/plugins/sale-event/scheduled-tasks) completes. Use the **Dashboard** tab to track sales once orders come in.
+
+<Screenshot src="/images/plugins/sale-event/Admin%20Panel/sale%20dashboard.png" alt="Event dashboard showing sales totals, trends, and top performers" caption="Admin Panel · Event dashboard" />
+
+      </StepContent>
+    </Step>
+  </Steps>
+</section>
+
+<section aria-labelledby="seller-panel" className="mt-12 border-t border-border pt-8">
+  <header className="mb-7 rounded-xl border border-emerald-200 border-l-4 border-l-emerald-600 bg-emerald-50 px-5 py-4 dark:border-emerald-800 dark:border-l-emerald-400 dark:bg-emerald-950/35">
+    <h2 id="seller-panel" className="text-2xl font-semibold">Seller Panel</h2>
+    <p className="mt-1 text-sm text-muted-foreground">Switch to a seller account to follow the enrollment steps below.</p>
+  </header>
+
+  <Steps>
+    <Step className="pb-6">
+      <StepTitle><h3 id="find-an-open-event" className="pt-1 text-lg font-semibold">Find an open event</h3></StepTitle>
+      <StepContent>
+
+In the Seller Panel sidebar, open **Sale Event**. Choose an event marked **Enrollment open** and check the edit deadline.
+
+<Screenshot src="/images/plugins/sale-event/Seller%20Panel/seller%20index.png" alt="Seller Sale Events list showing enrollment status and the edit deadline" caption="Seller Panel · Open events" />
+
+      </StepContent>
+    </Step>
+    <Step className="pb-6">
+      <StepTitle><h3 id="choose-a-branch-and-products" className="pt-1 text-lg font-semibold">Choose a branch and products</h3></StepTitle>
+      <StepContent>
+
+Select the branch whose catalogue you want to enroll. Choose the categories and products to include in the event.
+
+<Screenshot src="/images/plugins/sale-event/Seller%20Panel/01-branch-and-offers.png" alt="Seller enrollment form showing branch selection, category filters, and discounts" caption="Seller Panel · Branch and offer selection" />
+
+      </StepContent>
+    </Step>
+    <Step className="pb-6">
+      <StepTitle><h3 id="set-discounts-and-submit" className="pt-1 text-lg font-semibold">Set discounts and submit</h3></StepTitle>
+      <StepContent>
+
+Set category or product discounts and exclude products as needed. Select **Continue to catalogue preview**, review the offers, and confirm your submission.
+
+<Screenshot src="/images/plugins/sale-event/Seller%20Panel/02-product-discounts.png" alt="Discount table with product exclusion checkboxes and the Continue to catalogue preview button" caption="Seller Panel · Product discounts" />
+
+      </StepContent>
+    </Step>
+    <Step>
+      <StepTitle><h3 id="verify-the-submission" className="pt-1 text-lg font-semibold">Verify the submission</h3></StepTitle>
+      <StepContent>
+
+Reopen the event and check the **Submitted catalogue**. Make any changes before the seller cutoff.
+
+<Screenshot src="/images/plugins/sale-event/Seller%20Panel/seller%20event%20detail.png" alt="Submitted catalogue showing product discounts, event prices, and offer status" caption="Seller Panel · Submitted catalogue" />
+
+      </StepContent>
+    </Step>
+  </Steps>
+</section>
+
+<Note type="info">
+
+If **Sale Event** is missing from either panel, check the installation status and the signed-in user's access. See [Troubleshooting](/plugins/sale-event/troubleshooting).
+
+</Note>

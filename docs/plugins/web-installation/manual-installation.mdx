@@ -1,12 +1,10 @@
 ---
-title: Customer Web Plugins (Coming Soon)
+title: Web Manual Installation
 description: Add optional features to Customer Web, check what is installed, and safely remove or restore plugins.
 date: 2026-11-28
 ---
 
-# Customer Web Plugins
-
-> **Coming soon:** Customer Web plugins are not available yet. The instructions below preview how plugin management will work.
+# Manual Installation
 
 Plugins add optional features, like new pages or home page sections, to your Customer Web storefront. Run the commands from the Customer Web source folder, where `package.json` is.
 
@@ -19,13 +17,11 @@ The `flash-sales` plugin adds home page flash sale layouts, countdowns, and prod
 ## Install or update
 
 1. Finish [Customer Web setup](/customer-web/installation) and check that it can reach your Admin Panel. Back up the project and the folder beside it ending in `-plugin-state`, if present.
-2. Run the automated installer and enter your plugin purchase code when prompted:
+2. Extract the plugin ZIP into the Customer Web project’s `plugins/` folder so the package is at `plugins/sale-event/`.
 
-```bash
-node scripts/plugin-manager/plugin_manager.mjs install flash-sales
-```
-
-This single command verifies your purchase code and Customer Web version (`package.json`), downloads and verifies the plugin into `plugins/flash-sales`, installs dependencies automatically if `node_modules` is missing, and applies the plugin to your storefront. Run the same command again to replace or update an existing installation (it prompts before overwriting `plugins/flash-sales`).
+<div className="max-w-md">
+  <Screenshot src="/images/plugins/sale-event/customer-web/plugin-folder.png" alt="Customer Web project tree with the extracted Sale Event package under plugins/sale-event" caption="Customer Web · Extracted Sale Event plugin" />
+</div>
 
 ## List installed plugins
 

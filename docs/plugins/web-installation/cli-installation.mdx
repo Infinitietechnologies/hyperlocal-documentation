@@ -1,0 +1,68 @@
+---
+title: Web CLI Installation
+description: Add optional features to Customer Web, check what is installed, and safely remove or restore plugins.
+date: 2026-11-28
+---
+
+# CLI Installation
+
+Plugins add optional features, like new pages or home page sections, to your Customer Web storefront. Run the commands from the Customer Web source folder, where `package.json` is.
+
+## Flash Sales
+
+The `flash-sales` plugin adds home page flash sale layouts, countdowns, and product displays using your storefront catalog.
+
+> **Paid add-on plugin:** `flash-sales` is a paid add-on plugin and requires a valid plugin purchase code to install.
+
+## Install or update
+
+1. Finish [Customer Web setup](/customer-web/installation) and check that it can reach your Admin Panel. Back up the project and the folder beside it ending in `-plugin-state`, if present.
+2. Run the automated installer and enter your plugin purchase code when prompted:
+
+```bash
+node scripts/plugin-manager/plugin_manager.mjs install flash-sales
+```
+
+This single command verifies your purchase code and Customer Web version (`package.json`), downloads and verifies the plugin into `plugins/flash-sales`, installs dependencies automatically if `node_modules` is missing, and applies the plugin to your storefront. Run the same command again to replace or update an existing installation (it prompts before overwriting `plugins/flash-sales`).
+
+## List installed plugins
+
+```bash
+npm run plugins:list
+```
+
+This shows the ID, version, and status of each plugin installed in your Customer Web project.
+
+## Remove one plugin
+
+Copy the ID from the installed list and preview the removal.
+
+```bash
+npm run plugins:uninstall -- flash-sales --dry-run
+```
+
+If the target is right, uninstall it.
+
+```bash
+npm run plugins:uninstall -- flash-sales
+```
+
+> **Keep the ID in the command.** Uninstall without an ID removes all installed plugins.
+
+Uninstall removes the storefront additions and keeps the package folder, settings, and customer data. After an install or removal, [rebuild and deploy](/customer-web/deployment) to update the live site. On static hosting, remove stale plugin pages as part of the deploy.
+
+## Undo or recover
+
+Revert undoes the latest successful plugin operation once, even if it changed several plugins. Preview it first.
+
+```bash
+npm run plugins:revert -- --dry-run
+```
+
+If that's the change you want to undo, run revert.
+
+```bash
+npm run plugins:revert
+```
+
+Revert restores plugin files and state in your Customer Web project. Redeploy to publish the restored version. If the CLI reports **pending recovery**, fix the reported issue and run `npm run plugins:revert` before retrying. Keep the installer state folder.

@@ -16,9 +16,30 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_APP_NAME: 'Hyper Local',
     NEXT_PUBLIC_WEB_URL: 'https://hyper-local-22.vercel.app',
   },
+  allowedDevOrigins: ['192.168.0.19'],
   turbopack: {},
   async redirects() {
     return [
+      {
+        source: '/customer-web/plugins',
+        destination: '/plugins/web-installation/cli-installation',
+        permanent: true,
+      },
+      {
+        source: '/plugins/web-installation',
+        destination: '/plugins/web-installation/cli-installation',
+        permanent: true,
+      },
+      {
+        source: '/mobile-apps/customer-app/plugins',
+        destination: '/plugins/app-installation/cli-installation',
+        permanent: true,
+      },
+      {
+        source: '/plugins/app-installation',
+        destination: '/plugins/app-installation/cli-installation',
+        permanent: true,
+      },
       {
         source: '/firebase-messaging-sw.js',
         destination: '/',

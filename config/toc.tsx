@@ -308,26 +308,106 @@ export const TocData: TocData = {
       href: '/customer-web/installation#open-the-storefront',
     },
   ],
-  'customer-web/plugins': [
+  'plugins/sale-event/backend-installation': [
+    {
+      title: 'Requirements',
+      href: '/plugins/sale-event/backend-installation#requirements',
+    },
+    {
+      title: 'Install and activate',
+      href: '/plugins/sale-event/backend-installation#install-and-activate',
+    },
+    {
+      title: 'View plugin details',
+      href: '/plugins/sale-event/backend-installation#view-plugin-details',
+    },
+    {
+      title: 'Assign role access',
+      href: '/plugins/sale-event/backend-installation#assign-role-access',
+    },
+    {
+      title: 'Verify the installation',
+      href: '/plugins/sale-event/backend-installation#verify-the-installation',
+    },
+  ],
+  'plugins/sale-event/scheduled-tasks': [
+    {
+      title: 'Required tasks',
+      href: '/plugins/sale-event/scheduled-tasks#required-tasks',
+    },
+    {
+      title: 'Configure and verify',
+      href: '/plugins/sale-event/scheduled-tasks#configure-and-verify',
+    },
+  ],
+  'plugins/sale-event/admin-and-seller-panels': [
+    {
+      title: 'Admin Panel',
+      href: '/plugins/sale-event/admin-and-seller-panels#admin-panel',
+      pages: [
+        { title: 'Create an event', href: '/plugins/sale-event/admin-and-seller-panels#create-an-event' },
+        { title: 'Design the homepage banner', href: '/plugins/sale-event/admin-and-seller-panels#design-the-homepage-banner' },
+        { title: 'Design the sale page banner', href: '/plugins/sale-event/admin-and-seller-panels#design-the-sale-page-banner' },
+        { title: 'Publish the event', href: '/plugins/sale-event/admin-and-seller-panels#publish-the-event' },
+        { title: 'Review the event', href: '/plugins/sale-event/admin-and-seller-panels#review-the-event' },
+      ],
+    },
+    {
+      title: 'Seller Panel',
+      href: '/plugins/sale-event/admin-and-seller-panels#seller-panel',
+      pages: [
+        { title: 'Find an open event', href: '/plugins/sale-event/admin-and-seller-panels#find-an-open-event' },
+        { title: 'Choose a branch and products', href: '/plugins/sale-event/admin-and-seller-panels#choose-a-branch-and-products' },
+        { title: 'Set discounts and submit', href: '/plugins/sale-event/admin-and-seller-panels#set-discounts-and-submit' },
+        { title: 'Verify the submission', href: '/plugins/sale-event/admin-and-seller-panels#verify-the-submission' },
+      ],
+    },
+  ],
+  'plugins/sale-event/changelog': [
+    { title: '1.0.0', href: '/plugins/sale-event/changelog#100' },
+  ],
+  'plugins/web-installation/cli-installation': [
     {
       title: 'Flash Sales',
-      href: '/customer-web/plugins#flash-sales',
+      href: '/plugins/web-installation/cli-installation#flash-sales',
     },
     {
       title: 'Install or update',
-      href: '/customer-web/plugins#install-or-update',
+      href: '/plugins/web-installation/cli-installation#install-or-update',
     },
     {
       title: 'List installed plugins',
-      href: '/customer-web/plugins#list-installed-plugins',
+      href: '/plugins/web-installation/cli-installation#list-installed-plugins',
     },
     {
       title: 'Remove one plugin',
-      href: '/customer-web/plugins#remove-one-plugin',
+      href: '/plugins/web-installation/cli-installation#remove-one-plugin',
     },
     {
       title: 'Undo or recover',
-      href: '/customer-web/plugins#undo-or-recover',
+      href: '/plugins/web-installation/cli-installation#undo-or-recover',
+    },
+  ],
+  'plugins/web-installation/manual-installation': [
+    {
+      title: 'Flash Sales',
+      href: '/plugins/web-installation/manual-installation#flash-sales',
+    },
+    {
+      title: 'Install or update',
+      href: '/plugins/web-installation/manual-installation#install-or-update',
+    },
+    {
+      title: 'List installed plugins',
+      href: '/plugins/web-installation/manual-installation#list-installed-plugins',
+    },
+    {
+      title: 'Remove one plugin',
+      href: '/plugins/web-installation/manual-installation#remove-one-plugin',
+    },
+    {
+      title: 'Undo or recover',
+      href: '/plugins/web-installation/manual-installation#undo-or-recover',
     },
   ],
   'customer-web/deployment': [
@@ -396,18 +476,42 @@ export const TocData: TocData = {
       href: '/customer-web/theme#review-and-publish',
     },
   ],
-  'mobile-apps/customer-app/plugins': [
+  'plugins/app-installation/cli-installation': [
     {
       title: 'Flash Sale',
-      href: '/mobile-apps/customer-app/plugins#flash-sale',
+      href: '/plugins/app-installation/cli-installation#flash-sale',
     },
     {
       title: 'Install or update',
-      href: '/mobile-apps/customer-app/plugins#install-or-update',
+      href: '/plugins/app-installation/cli-installation#install-or-update',
     },
     {
       title: 'Remove a plugin',
-      href: '/mobile-apps/customer-app/plugins#remove-a-plugin',
+      href: '/plugins/app-installation/cli-installation#remove-a-plugin',
+    },
+  ],
+  'plugins/app-installation/manual-installation': [
+    {
+      title: 'Place the plugin folder',
+      href: '/plugins/app-installation/manual-installation#place-the-plugin-folder',
+    },
+    {
+      title: 'Register the plugin',
+      href: '/plugins/app-installation/manual-installation#register-the-plugin',
+      pages: [
+        {
+          title: 'Sync with the host script',
+          href: '/plugins/app-installation/manual-installation#sync-with-the-host-script',
+        },
+        {
+          title: 'Register the plugin by hand',
+          href: '/plugins/app-installation/manual-installation#register-the-plugin-by-hand',
+        },
+      ],
+    },
+    {
+      title: 'Verify the installation',
+      href: '/plugins/app-installation/manual-installation#verify-the-installation',
     },
   ],
 };

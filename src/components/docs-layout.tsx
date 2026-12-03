@@ -71,17 +71,32 @@ export default function DocsLayout({
             {nav.map((section) => (
               <SidebarMenuItem
                 isCollapsable={section.pages && section.pages.length > 0}
-                key={section.title}
+                key={`${section.title}:${section.defaultOpen}`}
                 label={section.title}
                 href={section.href}
                 icon={section.icon}
                 defaultOpen={section.defaultOpen}
               >
-                {section.pages?.map((page) => (
-                  <NestedLink key={page.href} href={page.href}>
-                    {page.title}
-                  </NestedLink>
-                ))}
+                {section.pages.map((page) =>
+                  page.href ? (
+                    <NestedLink key={page.href} href={page.href}>
+                      {page.title}
+                    </NestedLink>
+                  ) : (
+                    <SidebarMenuItem
+                      key={`${page.title}:${page.defaultOpen}`}
+                      label={page.title}
+                      defaultOpen={page.defaultOpen}
+                      isCollapsable
+                    >
+                      {page.pages?.map((child) => (
+                        <NestedLink key={child.href} href={child.href}>
+                          {child.title}
+                        </NestedLink>
+                      ))}
+                    </SidebarMenuItem>
+                  )
+                )}
               </SidebarMenuItem>
             ))}
           </SidebarContent>

@@ -1,0 +1,31 @@
+---
+title: Sale Event Scheduled Tasks
+description: Run and verify the Hyperlocal scheduler and queue worker used by Sale Event.
+---
+
+# Sale Event Scheduled Tasks
+
+## Required tasks
+
+| Task | Purpose | Interval |
+| --- | --- | --- |
+| `ProcessCutoffs` | Processes events whose seller enrollment cutoff has passed and finalizes eligible offers. | Every minute |
+| `SendEnrollmentAlerts` | Processes pending seller enrollment alerts for events with enrollment still open. | Every minute |
+
+Once Sale Event is installed, Hyperlocal's `plugins:dispatch-tasks` command checks for due work every minute and sends it to the application's normal queue. Both the Laravel scheduler and the normal queue worker must keep running.
+
+## Configure and verify
+
+1. On a Linux server, check that the existing Hyperlocal cron entry runs `schedule:run` every minute. If it is missing, add the following to your server's crontab. Replace both paths with the PHP 8.3+ CLI binary and the installed Hyperlocal directory.
+
+   ```bash
+   * * * * * cd /path/to/hyperlocal && /path/to/php artisan schedule:run
+   ```
+
+2. Keep the application worker running under your server's process manager. It must listen on the backend's configured default connection and queue. For the standard database queue, run this command from the Hyperlocal backend directory through that process manager.
+
+   ```bash
+   php artisan queue:work
+   ```
+
+3. From the Hyperlocal backend directory, run `php artisan schedule:list` and check that `plugins:dispatch-tasks` is scheduled every minute. Then verify that a test event sends its seller alert while enrollment is open and processes a submitted offer after cutoff. If either check fails, see [Troubleshooting](/plugins/sale-event/troubleshooting).
