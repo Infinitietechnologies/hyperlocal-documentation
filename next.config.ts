@@ -20,6 +20,26 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/customer-web/plugins',
+        destination: '/plugins/web-installation/cli-installation',
+        permanent: true,
+      },
+      {
+        source: '/plugins/web-installation',
+        destination: '/plugins/web-installation/cli-installation',
+        permanent: true,
+      },
+      {
+        source: '/mobile-apps/customer-app/plugins',
+        destination: '/plugins/app-installation/cli-installation',
+        permanent: true,
+      },
+      {
+        source: '/plugins/app-installation',
+        destination: '/plugins/app-installation/cli-installation',
+        permanent: true,
+      },
+      {
         source: '/firebase-messaging-sw.js',
         destination: '/',
         permanent: false,
