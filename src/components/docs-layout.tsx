@@ -139,7 +139,7 @@ export default function DocsLayout({
               <Button
                 onClick={() =>
                   window.open(
-                    'https://teams.live.com/l/invite/FEAnZbLQ2wHzo0DRQU?v=g1',
+                    'https://teams.live.com/l/invite/FEACq9X90IKg2OpVQ?v=g1',
                     '_blank'
                   )
                 }
